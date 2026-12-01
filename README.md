@@ -1,33 +1,38 @@
-# Receiptify
+# Receiptify for ListenBrainz
 
-Web application inspired by https://www.instagram.com/albumreceipts/. Generates receipts that list out a user's top tracks in the past month, 6 months, and all time.
+Generates a receipt of a [ListenBrainz](https://listenbrainz.org) user's top tracks for a
+chosen period (this week, last month, last year, all time, and so on). Enter a ListenBrainz
+username, pick a period, and download the receipt as an image.
 
-The application can be viewed at https://receiptify.herokuapp.com/.
+Live at https://jojo-chaechae.github.io/receiptify/.
 
-NOTE: This code is admittedly not super clean as I was in quite a time crunch when I originally wrote it and never got the chance to really go back and fix everything, so sorry in advance! Despite this, I am making it public as a few people have asked me about it :) When I have time, I hope to refactor & clean this up though!
+This is a fork of [michellexliu/receiptify](https://github.com/michellexliu/receiptify),
+which was inspired by https://www.instagram.com/albumreceipts/. The original supports
+Spotify and Last.fm; this fork only uses ListenBrainz, whose API is public and needs no key.
 
-## Running the App Locally
+## How it works
 
-This app runs on Node.js. On [its website](http://www.nodejs.org/download/) you can find instructions on how to install it. You can also follow [this gist](https://gist.github.com/isaacs/579814) for a quick and easy way to install Node.js and npm.
+The site is static and runs entirely in the browser. It calls the
+[ListenBrainz API](https://listenbrainz.readthedocs.io/en/latest/users/api/) directly:
 
-Once installed, clone the repository and install its dependencies running:
+- `/1/user/<name>/listen-count` to check the username exists
+- `/1/stats/user/<name>/recordings` for the top 10 tracks in the chosen range
+- `/1/metadata/recording/` for track lengths
 
-    $ npm install
+ListenBrainz computes stats over calendar periods and updates them about once a day, so a
+recent period may have no stats yet.
 
-### Using your own credentials
+The page is `public/index.html` and the logic is in `public/listenbrainz.js`.
 
-You will need to register your app and get your own credentials from the Spotify for Developers Dashboard.
+## Running locally
 
-To do so, go to [your Spotify for Developers Dashboard](https://beta.developer.spotify.com/dashboard) and create your application. In my own development process, I registered these Redirect URIs:
+Serve the `public/` folder with any static file server, for example:
 
-- http://localhost:3000 (needed for the implicit grant flow)
-- http://localhost:3000/callback
+    python3 -m http.server -d public 8000
 
-Once you have created your app, load the `client_id`, `redirect_uri` and `client_secret` into a `config.js` file.
+Then open http://localhost:8000.
 
-In order to run the app, open the folder, and run its `app.js` file:
+## Deployment
 
-    $ cd authorization_code
-    $ node app.js
-
-Then, open `http://localhost:3000` in a browser.
+Every push to `main` deploys `public/` to GitHub Pages through
+`.github/workflows/pages.yml`.
