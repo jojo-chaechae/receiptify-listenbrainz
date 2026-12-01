@@ -4,7 +4,7 @@ Generates a receipt of a [ListenBrainz](https://listenbrainz.org) user's top tra
 chosen period (this week, last month, last year, all time, and so on). Enter a ListenBrainz
 username, pick a period, and download the receipt as an image.
 
-Live at https://jojo-chaechae.github.io/receiptify/.
+Live at https://jojo-chaechae.github.io/receiptify-listenbrainz/.
 
 This is a fork of [michellexliu/receiptify](https://github.com/michellexliu/receiptify),
 which was inspired by https://www.instagram.com/albumreceipts/. The original supports
