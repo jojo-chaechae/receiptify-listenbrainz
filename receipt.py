@@ -233,7 +233,8 @@ def render(user, range_, tracks, today=None):
     barcode = barcode.resize((bw, round(barcode.height * bw / barcode.width)), Image.LANCZOS)
     barcode_pos = ((left + right - bw) // 2, y)
     y += barcode.height + 10 * s
-    mono_line("receiptify.herokuapp.com", "center")
+    mono_line("github.com/jojo-chaechae/", "center")
+    mono_line("receiptify-listenbrainz", "center")
     y += (15 + PAD) * s
 
     size = ((WIDTH + 2 * PAD) * s, y)
