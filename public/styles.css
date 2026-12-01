@@ -156,6 +156,10 @@ p {
   background-color: black;
 }
 
+.listenbrainz {
+  background-color: #353070;
+}
+
 .logo {
   text-transform: uppercase;
 }

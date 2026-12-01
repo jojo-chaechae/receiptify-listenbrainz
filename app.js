@@ -14,7 +14,6 @@ const request = require('request');
 const querystring = require('querystring');
 const cookieParser = require('cookie-parser');
 const fs = require('fs');
-const jwt = require('jsonwebtoken');
 // const https = require("https");
 // const exphbs = require("express-handlebars");
 const cors = require('cors');
@@ -23,7 +22,10 @@ require('dotenv').config();
 
 const client_id = process.env.clientID; // Your client id
 const client_secret = process.env.clientSecret; // Your secret
-const privateKey = fs.readFileSync('AuthKey_A8FKGGUQP3.p8').toString();
+// Apple Music signing key; optional so the app runs without it.
+const privateKey = fs.existsSync('AuthKey_A8FKGGUQP3.p8')
+  ? fs.readFileSync('AuthKey_A8FKGGUQP3.p8').toString()
+  : null;
 const teamId = process.env.teamId;
 const keyId = process.env.keyId;
 
@@ -78,6 +80,8 @@ app.get('/login', function (req, res) {
 });
 
 app.get('/applemusic', function (req, res) {
+  // Required lazily: jsonwebtoken 8 fails to load on recent Node versions.
+  const jwt = require('jsonwebtoken');
   const token = jwt.sign({}, privateKey, {
     algorithm: 'ES256',
     expiresIn: '180d',
@@ -112,6 +116,10 @@ app.get('/lastfm', function (req, res) {
   //     })
   // );
   res.sendFile(__dirname + '/public/lastfm.html');
+});
+
+app.get('/listenbrainz', function (req, res) {
+  res.sendFile(__dirname + '/public/listenbrainz.html');
 });
 
 app.get('/callback', function (req, res) {
