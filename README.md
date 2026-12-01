@@ -32,6 +32,17 @@ Serve the `public/` folder with any static file server, for example:
 
 Then open http://localhost:8000.
 
+## Command line
+
+`receipt.py` renders the same receipt straight to a PNG, without the site. It needs
+Python 3.9+ and Pillow (`pip install pillow`), and uses the fonts and images in `public/`.
+
+    python3 receipt.py <username> [--range RANGE] [-o FILE] [-n COUNT]
+
+`--range` is one of `this_week`, `week`, `this_month`, `month` (default), `quarter`,
+`half_yearly`, `this_year`, `year`, `all_time`. The output defaults to
+`receiptify-<username>-<range>.png`; `-n` sets the number of tracks (default 10).
+
 ## Deployment
 
 Every push to `main` deploys `public/` to GitHub Pages through
