@@ -20,7 +20,10 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 API = "https://api.listenbrainz.org/1"
 USER_AGENT = "receiptify-listenbrainz/1.0"
-ASSETS = Path(__file__).resolve().parent / "public"
+# Fonts and images: public/ in the repo, assets/ when bundled elsewhere.
+_HERE = Path(__file__).resolve().parent
+ASSETS = next((d for d in (_HERE / "public", _HERE / "assets")
+               if (d / "Merchant_Copy.ttf").exists()), _HERE / "public")
 
 # Same ranges, order numbers and labels as public/listenbrainz.js.
 RANGES = {
